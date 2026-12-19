@@ -123,60 +123,37 @@ credit in the built-in method:
 
 - **Impurity importance** comes from the random forest and measures how much
   each feature reduced error across all the tree splits.
-- **Permutation importance** shuffles one feature's values in the test data
-  and measures how much the score drops. A big drop means the model relied on
-  that feature. I ran it on a random 3,000-compound sample of the test set,
-  because the full version ran out of disk space in Colab.
+- **Permutation importance** shuffles one feature's values in the test data and measures how much the score drops. A big drop means the model relied on that feature. I ran it on a random 3,000-compound sample of the test set,because the full version ran out of disk space in Colab.
 
 ![Impurity importance](TopFeatures.png)
 ![Permutation importance](PermutationImp.png)
 
-Both methods put the melting point of the most abundant element first,
-followed by d- and p-valence electron counts. Permutation importance also
-ranked the highest periodic-table column among the elements fairly high, which
-fits with oxygen- and halogen-containing compounds tending to be wide-gap
-insulators. Mean electronegativity landed in the middle, lower than I
-expected. My guess is that melting point acts as a stand-in for what kind of
-element dominates the compound (nonmetals like O and F melt low, metals melt
-higher), but I didn't test that.
+Both methods put the melting point of the most abundant element first, followed by d- and p-valence electron counts. Permutation importance also ranked the highest periodic-table column among the elements fairly high, which fits with oxygen- and halogen-containing compounds tending to be wide-gap insulators. Mean electronegativity landed in the middle, lower than I expected. My guess is that melting point acts as a stand-in for what kind of element dominates the compound (nonmetals like O and F melt low, metals melt higher), but I didn't test that.
 
 ## Limitations
 
-- The labels are DFT values, not measurements. DFT can underestimate
-  experimental band gaps, so my model learns to imitate a calculation, which is not
-  reality.
-- My features use only the formula, so materials with the same formula but
-  different crystal structures look identical inside the model.
-- I used one train/test split and no tuning, so small differences between
-  models may not mean much.
+- The labels are DFT values, not measurements. DFT can underestimate experimental band gaps, so my model learns to imitate a calculation, which isn't reality.
+- My features use only the formula, so materials with the same formula but different crystal structures look identical inside the model.
+- I used one train/test split and no tuning, so small differences between models may not mean much.
 - Many of the 132 features overlap, so the importance rankings are not definitive.
 
 ## Next steps
 
-- Add structure-based features (for example, matminer's structure
-  featurizers) and see whether they beat composition alone.
-- Try a two-step model that classifies metal vs. non-metal first, then
-  predicts the gap for non-metals.
-- Tune hyperparameters with cross-validation and handle rare-earth compounds
-  separately.
+- Add structure-based features (for example, matminer's structure featurizers) and see whether they beat composition alone.
+- Try a two-step model that classifies metal vs. non-metal first, then predicts the gap for non-metals.
+- Tune hyperparameters with cross-validation and handle rare-earth compounds separately.
 
 ## Running it
 
 1. Get a free API key from materialsproject.org (it's on your Dashboard).
 2. Open the notebook in Google Colab.
-3. Add the key as a Colab Secret named `MP_API_KEY` (the key icon in the
-   sidebar) and turn on notebook access.
-4. Run the cells in order. The download and feature steps take several
-   minutes.
+3. Add the key as a Colab Secret named `MP_API_KEY` (the key icon in the sidebar) and turn on notebook access.
+4. Run the cells in order. The download and feature steps take several minutes.
 
-Tools: Python, pandas, scikit-learn, XGBoost, pymatgen, matminer, mp-api,
-matplotlib.
+Tools: Python, pandas, scikit-learn, XGBoost, pymatgen, matminer, mp-api, matplotlib.
 
 ## References
 
-- Data: A. Jain et al., "Commentary: The Materials Project," APL Materials 1,
-  011002 (2013).
-- Features: L. Ward et al., "A general-purpose machine learning framework for
-  predicting properties of inorganic materials," npj Computational Materials 2,
-  16028 (2016) (Magpie), and L. Ward et al., "Matminer: An open source toolkit
-  for materials data mining," Computational Materials Science 152, 60 (2018).
+- Data: Jain, A., Ong, S. P., Hautier, G., Chen, W., Richards, W. D., Dacek, S., ... & Persson, K. A. (2013). Commentary: The Materials Project: A materials genome approach to accelerating materials innovation. *APL Materials, 1*(1), 011002.
+- Features: Ward, L., Agrawal, A., Choudhary, A., & Wolverton, C. (2016). A general-purpose machine learning framework for predicting properties of inorganic materials. *npj Computational Materials, 2*(1), 16028.
+- Features: Ward, L., Dunn, A., Faghaninia, A., Zimmermann, N. E., Bajaj, S., Wang, Q., ... & Jain, A. (2018). Matminer: An open source toolkit for materials data mining. *Computational Materials Science, 152*, 60-69.
